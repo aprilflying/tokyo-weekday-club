@@ -22,7 +22,7 @@ async function waitForProduction() {
     try {
       const r = await fetch('https://www.tokyoweekdayclub.com/?booking-release=' + Date.now(), { signal: AbortSignal.timeout(15000) });
       const html = await r.text();
-      if (r.ok && html.includes(MARKER) && html.includes('/assets/landing.js') && html.includes('Bookings open through February 2027') && html.includes('booking-venue') && html.includes('Single days: Monday–Sunday') && html.includes('this.dayDate(i, 6)')) return;
+      if (r.ok && html.includes(MARKER) && html.includes('/assets/landing.js') && html.includes('/assets/hero.css') && html.includes('Bookings open through February 2027') && html.includes('booking-venue') && html.includes('Single days: Monday–Sunday') && html.includes('this.dayDate(i, 6)')) return;
     } catch {}
     await new Promise(r => setTimeout(r, 10000));
   }
@@ -78,6 +78,13 @@ async function isolateNetwork(page, origins, holdRequests) {
           await page.waitForFunction(() => window.__dcRegistry && Object.values(window.__dcRegistry).some(r => r.Logic));
           assert.equal(await page.locator('.sc-logic-error').count(), 0, 'No template runtime error');
           assert.equal(await page.locator('#top .twc-sunbox').count(), 1, 'The circles remain inside the hero alongside the headline and buttons');
+          assert.equal(await page.locator('#top + #program + #how').count(), 1, 'The learning section immediately follows the hero');
+          const greeting = page.locator('#top .twc-sunbox > div');
+          assert.deepEqual(await greeting.locator('span').allTextContents(), ['こん', 'に', 'ち', 'は']);
+          assert.ok(await greeting.evaluateAll(bubbles => bubbles.every((bubble, i) =>
+            getComputedStyle(bubble).animationName === 'none' &&
+            (!i || bubble.getBoundingClientRect().left > bubbles[i - 1].getBoundingClientRect().left)
+          )), 'The greeting stays still and in reading order with reduced motion');
           assert.equal(await page.evaluate(marker => document.querySelector('script[data-dc-script]').textContent.includes(marker), MARKER), true);
           const zh = pagePath === '/hk';
           const label = i => zh ? ['10月5–8日', '10月12–15日', '10月19–22日'][i] : ['Oct 5–8', 'Oct 12–15', 'Oct 19–22'][i];
