@@ -7,7 +7,7 @@
   gap: clamp(32px, 4vw, 56px);
   align-items: center;
 }
-#program { scroll-margin-top: 76px; }
+#top, #program { scroll-margin-top: 76px; }
 
 /* Keep the four syllables readable from left to right, even between taps. */
 .twc-sunbox {
@@ -82,6 +82,22 @@
   83% { transform: translate(.8cqw, 1.5cqw); }
 }
 @media (max-width: 729px) {
-  #top { grid-template-columns: 100%; gap: 20px; padding: 40px 5vw 20px; }
-  .twc-sunbox { max-width: 320px; }
+  #top { grid-template-columns: 100%; gap: 16px; padding: 28px 5vw 12px; }
+  /* Leave room for the program heading above the fixed booking bar. */
+  .twc-sunbox { max-width: clamp(210px, 62vw, 270px); }
+  #top p { margin-bottom: 22px !important; }
+  #program h2 { font-size: clamp(22px, 6.7vw, 30px) !important; }
+}
+@media (max-width: 389px) {
+  #top h1 { font-size: 10.25vw !important; }
+  #top h1:lang(zh) { font-size: 9.6vw !important; }
+  #top a { padding: 13px 20px !important; }
+}
+/* Keep the logo, language switcher and booking link on one line. */
+@media (min-width: 541px) and (max-width: 620px) {
+  nav > a[href="#top"] { font-size: 4.25vw !important; }
+}
+@media (max-width: 355px) {
+  nav > a[href="#top"] { font-size: 4.25vw !important; }
+  nav a[href="#book"] { padding-inline: 6px !important; }
 }
