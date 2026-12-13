@@ -150,7 +150,7 @@ summary::-webkit-details-marker{display:none}
     </sc-if>
     <sc-if value="{{ zh }}" hint-placeholder-val="{{ false }}">
       <h1 style="font-family:'Fraunces','Huninn','Zen Maru Gothic',serif;font-weight:900;font-size:clamp(38px,5.6vw,60px);line-height:1.18;letter-spacing:0;margin:0 0 22px">小朋友學日文。<br>爸媽享受<em style="font-style:normal;color:#C0392B">自由時間</em>。</h1>
-      <p style="font-size:17px;line-height:1.8;color:rgba(15,15,18,.68);margin:0 0 32px;max-width:520px">專為來東京旅行的家庭而設的日語課程。小朋友學日文，爸媽也有時間好好探索東京。</p>
+      <p style="font-size:17px;line-height:1.8;color:rgba(15,15,18,.68);margin:0 0 32px;max-width:520px">專為來東京旅行的家庭而設的日語課程。<br>小朋友學日文，爸媽也有時間好好探索東京。</p>
     </sc-if>
     <div style="display:flex;flex-wrap:wrap;gap:14px">
       <a href="#book" style="display:inline-block;background:#C0392B;color:#FAF7F2;border:1px solid #0F0F12;border-radius:999px;padding:15px 30px;white-space:nowrap;flex-shrink:0;font-weight:600;font-size:16px;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease" style-hover="transform:translate(-2px,-2px);box-shadow:4px 4px 0 #0F0F12;color:#FAF7F2"><sc-if value="{{ en }}" hint-placeholder-val="{{ true }}"><span>Book now</span></sc-if><sc-if value="{{ zh }}" hint-placeholder-val="{{ false }}"><span>立即預約</span></sc-if></a>
@@ -193,7 +193,7 @@ summary::-webkit-details-marker{display:none}
     <div class="scrap-note note-writing"><span class="scrap-hand"><sc-if value="{{ en }}">first hiragana</sc-if><sc-if value="{{ zh }}">學五十音</sc-if></span><span class="scrap-japanese" lang="ja">あいうえお</span></div>
     <div class="scrap-note note-origami"><span class="scrap-hand"><sc-if value="{{ en }}">fold & play</sc-if><sc-if value="{{ zh }}">玩遊戲</sc-if></span><span class="scrap-japanese" lang="ja">おりがみ</span></div>
   </figure>
-  <p class="collage-footnote"><sc-if value="{{ en }}">A little of what we'll explore together.</sc-if><sc-if value="{{ zh }}">一齊探索的小小例子。</sc-if></p>
+  <sc-if value="{{ en }}"><p class="collage-footnote">A little of what we'll explore together.</p></sc-if>
 </section>
 
 <section id="how" style="background:#F1EAE0;border-top:1px solid #0F0F12;border-bottom:1px solid #0F0F12">
