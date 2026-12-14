@@ -22,11 +22,36 @@ async function waitForProduction() {
     try {
       const r = await fetch('https://www.tokyoweekdayclub.com/?booking-release=' + Date.now(), { signal: AbortSignal.timeout(15000) });
       const html = await r.text();
-      if (r.ok && html.includes(MARKER) && html.includes('/assets/landing.js') && html.includes('/assets/hero.css') && html.includes('Bookings open through February 2027') && html.includes('booking-venue') && html.includes('Single days: Monday–Sunday') && html.includes('this.dayDate(i, 6)')) return;
+      if (r.ok && html.includes(MARKER) && html.includes('/assets/landing.js') && html.includes('/assets/hero.css') && html.includes('Bookings open through February 2027') && html.includes('booking-venue') && html.includes('Single days: Monday–Sunday') && html.includes('this.dayDate(i, 6)')) {
+        const styles = await fetch(new URL('/assets/program/collage.css', r.url));
+        if (styles.ok && (await styles.text()).includes('.session-summary')) return;
+      }
     } catch {}
     await new Promise(r => setTimeout(r, 10000));
   }
   throw new Error('Updated production HTML not observed within deployment wait window');
+}
+
+async function checkSchedule(page) {
+  const original = page.viewportSize();
+  const note = page.locator('.session-summary');
+  for (const width of [320, 390, 768, 1024, 1365]) {
+    await page.setViewportSize({ ...original, width });
+    const { sideBySide, stacked, fits, labels } = await note.evaluate(el => {
+      const list = el.previousElementSibling.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return {
+        sideBySide: box.left >= list.right && Math.abs(list.top - box.top) < 1,
+        stacked: box.top >= list.bottom,
+        fits: [el.parentElement, el.previousElementSibling, el].every(n => n.scrollWidth <= n.clientWidth + 1),
+        labels: Array.from(el.children, row => row.firstElementChild.getBoundingClientRect().height)
+      };
+    });
+    assert.ok(width >= 1024 ? sideBySide : stacked, 'Session note placement at ' + width);
+    assert.ok(fits, 'Timetable and session note fit at ' + width);
+    assert.ok(labels.every(height => Math.abs(height - labels[0]) < 1), 'Consistent session labels at ' + width);
+  }
+  await page.setViewportSize(original);
 }
 
 async function isolateNetwork(page, origins, holdRequests) {
@@ -86,6 +111,7 @@ async function isolateNetwork(page, origins, holdRequests) {
             (!i || bubble.getBoundingClientRect().left > bubbles[i - 1].getBoundingClientRect().left)
           )), 'The greeting stays still and in reading order with reduced motion');
           assert.equal(await page.evaluate(marker => document.querySelector('script[data-dc-script]').textContent.includes(marker), MARKER), true);
+          await checkSchedule(page);
           const zh = pagePath === '/hk';
           const label = i => zh ? ['10月5–8日', '10月12–15日', '10月19–22日'][i] : ['Oct 5–8', 'Oct 12–15', 'Oct 19–22'][i];
           const tile = i => page.locator('#book').getByText(label(i), { exact: true });

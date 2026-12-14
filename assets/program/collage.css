@@ -13,3 +13,76 @@
 @media(max-width:540px){.program-scrapbook{margin-top:22px}.scrap-note{gap:1px}.note-colours{left:-3%;width:24%}.note-shopping{right:-3%;width:25%}.scrap-hand{font-size:clamp(16px,4.3cqw,23px)}.scrap-japanese{font-size:clamp(11px,3.1cqw,16px)}.collage-footnote{margin-top:20px}}
 /* Keep the same logo, language switch and booking button visible on phones. */
 @media(max-width:540px){nav{gap:6px!important;padding:12px 4vw!important}nav>a[href="#top"]{font-size:clamp(16px,4.6vw,18px)!important}nav>a[href="#top"] svg{width:7px!important;height:7px!important;margin-left:3px!important;top:-7px!important}nav>div:last-child{gap:5px!important}nav button{padding:7px 5px!important;font-size:10px!important}nav a[href="#book"]{font-size:11px!important;padding:8px 9px!important}}
+
+/* The bilingual timetable export uses inline styles for spacing and columns. */
+section > div:has(> .session-summary) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 364px);
+  align-items: start;
+  column-gap: clamp(36px, 5vw, 72px);
+  max-width: 1180px !important;
+  padding-block: clamp(44px, 6vw, 80px) !important;
+}
+section > div:has(> .session-summary) > :first-child {
+  grid-column: 1 / -1;
+  text-wrap: balance;
+}
+section > div:has(> .session-summary) h2 {
+  margin-bottom: clamp(24px, 3vw, 36px) !important;
+}
+div:has(+ .session-summary) > div {
+  grid-template-columns: 48px 18px minmax(0, 1fr) !important;
+  column-gap: 14px !important;
+  line-height: 1.4;
+}
+div:has(+ .session-summary) > div:first-child { padding-top: 2px !important; }
+div:has(+ .session-summary) > div:last-child { padding-bottom: 0 !important; }
+div:has(+ .session-summary) strong + div {
+  color: #5f5b57 !important;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.session-summary {
+  max-width: none !important;
+  margin-top: 0 !important;
+  padding: clamp(18px, 2vw, 24px) !important;
+  border-color: rgba(38, 34, 31, .36) !important;
+  gap: 16px !important;
+  font-variant-numeric: tabular-nums;
+}
+.session-summary > div {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 4px !important;
+  text-wrap: balance;
+}
+.session-summary > div + div {
+  border-top: 1px dashed rgba(15, 15, 18, .2);
+  padding-top: 16px;
+}
+.session-summary > div > span:first-child {
+  font-size: 12px !important;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+@media (max-width: 919px) {
+  section > div:has(> .session-summary) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .session-summary { margin-top: 28px !important; }
+}
+@media (min-width: 540px) and (max-width: 919px) {
+  .session-summary > div {
+    grid-template-columns: 108px minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 539px) {
+  div:has(+ .session-summary) > div {
+    grid-template-columns: 42px 14px minmax(0, 1fr) !important;
+    column-gap: 9px !important;
+  }
+  div:has(+ .session-summary) svg {
+    width: 14px !important;
+    height: 14px !important;
+    margin-top: 4px !important;
+  }
+}
