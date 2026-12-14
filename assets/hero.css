@@ -9,6 +9,8 @@
 }
 #top, #program { scroll-margin-top: 76px; }
 
+html[lang="en"] #top h1 { text-wrap: balance; }
+
 /* Start in reading order and stay here when reduced motion is enabled. */
 .twc-sunbox {
   position: relative;
